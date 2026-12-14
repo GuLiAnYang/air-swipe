@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">挥手翻页</string>
+    <string name="description">启动后核对当前窗口所属应用，只在你勾选的应用中模拟上下滑动。系统授权包含读取窗口内容的能力，本工具只核对应用包名和窗口范围，不遍历控件，不保存画面，不联网。</string>
+    <string name="selection_summary">选择应用 · %1$s</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#086659</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">#F4F6F3</item>
+    </style>
+</resources>

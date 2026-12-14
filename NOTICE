@@ -1,0 +1,26 @@
+AirSwipe · 挥手翻页
+Copyright 2026 AirSwipe contributors
+
+AirSwipe's original code is licensed under the Apache License, Version 2.0.
+Third-party components and models retain their own copyrights and terms.
+
+AndroidX (including CameraX and Lifecycle) — Android Open Source Project
+https://android.googlesource.com/platform/frameworks/support/ — Apache-2.0
+
+MediaPipe Tasks Vision and Tasks Core — The MediaPipe Authors
+https://github.com/google-ai-edge/mediapipe — Apache-2.0
+
+MediaPipe Hand Landmarker, float16, version 1 — Google / MediaPipe
+Unmodified model bundle with hand detection and hand landmark models.
+https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+SHA-256 fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1
+Upstream model licensing discussion: https://github.com/google-ai-edge/mediapipe-samples/issues/407
+No claim of ownership of third-party model weights is made by AirSwipe.
+
+Protocol Buffers Java Lite — Google Inc.
+https://github.com/protocolbuffers/protobuf — see Protobuf.txt in assets/licenses.
+
+Additional runtime components include AndroidX support libraries, Kotlin,
+Kotlin coroutines, Guava, Flogger, Google Data Transport, Firebase Encoders,
+javax.inject and annotation libraries. See runtime.txt for resolved versions
+and THIRD_PARTY.md in the source distribution for upstream references.
