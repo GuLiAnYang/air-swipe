@@ -1,73 +1,90 @@
 # AirSwipe · 挥手翻页
 
-手机竖放在桌上，**上挥看下一条，下挥回上一条**。可以移动整只手，也可以让掌心保持不动，只动一根手指。前置相机在手机上识别动作，Android 无障碍服务负责模拟一次滑动。
+English · [简体中文](README.zh-CN.md)　·　v0.11 · Android 12+ · ARM64
 
-[下载签名 APK](https://gitee.com/guan-zhengxi/air-swipe/releases) · [更新记录](CHANGELOG.md) · [兼容性与实测](docs/COMPATIBILITY.md) · [隐私说明](docs/PRIVACY.md) · [构建和发布](docs/RELEASE.md)
+**Turn the page without touching your phone.** Prop your phone upright and move a finger or your whole hand. AirSwipe recognizes motion on the device and asks Android to perform one vertical swipe in an app you selected.
 
-## 安装前看这里
+![Swipe up for next, return to the neutral pose, swipe down for previous](docs/workflow.svg)
 
-| 项目 | v0.11 |
+[Download the signed APK on Gitee](https://gitee.com/guan-zhengxi/air-swipe/releases/tag/v0.11) · [Practice first](#practice-first) · [Build from source](#build-from-source)
+
+## Before installing
+
+| Requirement | What to check |
 | --- | --- |
-| 设备 | Android 12 及以上、支持 `arm64-v8a`、有前置相机 |
-| 应用 | 默认勾选抖音标准版和红果短剧，可自行增减 |
-| 使用场景 | 竖屏、全屏，手动上下滑动能切换内容的页面 |
-| 离线能力 | CameraX、MediaPipe 和手部模型随 APK 提供。无需电脑、Root、账号或额外模型下载。视频应用本身可能需要联网 |
+| Phone | Android 12 or later, `arm64-v8a`, front camera |
+| Target page | Portrait, full screen, accepts a vertical swipe by hand |
+| App selection | Douyin and Hongguo are selected by default. Version 0.11 lets you choose other visible launcher apps. |
+| Connectivity | The model runs offline. The video app may still need internet access. |
+| Language | The Android controls are in Chinese. The steps below include their exact labels. |
 
-从发行版附件选择 **AirSwipe-0.11.apk**，用手机文件管理器打开，核对应用名「挥手翻页」。源码压缩包供开发者使用。升级会结束当前待机，同签名旧版可以覆盖安装。[查看校验方法](docs/RELEASE.md#校验安装包)。
-
-## 第一次使用
-
-### 1. 先在练习区试一下
-
-点「开始练习」并允许相机。手机竖放，手离镜头约 40～60 厘米，让整只手进入画面，避免逆光。练习时只计数，不会滑动屏幕。
-
-**起始姿势**　四指半弯，指尖朝向手机，和屏幕平面垂直。手指和整掌共用这个姿势。停稳到显示「已就绪 · 整掌或手指」再动。
-
-| 想做什么 | 只动手指 | 移动整掌 |
-| --- | --- | --- |
-| 下一条 ↑ | 保持掌心不动，抬起指尖 | 整只手向上移 |
-| 上一条 ↓ | 保持掌心不动，向下勾指 | 整只手向下移 |
-
-食指、中指、无名指、小指均可单独尝试，拇指不参与。每次挥完回到起始姿势，等再次就绪。稳定判定至少需要 120 毫秒和 3 帧，识别后有 0.6 秒防连翻间隔。
-
-看练习区的方向、动作类型和次数。上挥、下挥各试一次，确认计数增加。点「结束练习」后可调整幅度。**小幅**用更小的动作就能触发，**标准**适合初次使用，**大幅**适合经常误触的人。幅度只影响识别门槛，屏幕滑动距离不变。
-
-### 2. 选择应用，按需授权
-
-只用抖音和红果可以保留默认值。点「选择应用」，按名称或包名搜索，勾选后点「保存」。点「恢复默认」后也要保存。清空选择后无法开启待机。
-
-点「设置无障碍服务」，阅读提示，在系统设置里找到「挥手翻页」并自行开启。**无障碍权限允许查看窗口和代为操作，请只选择需要翻页的应用，避开支付、聊天等敏感应用。** 仅练习无需开启无障碍。
-
-### 3. 开启待机，照常打开视频
-
-返回工具点「开启待机」，按提示允许通知。直接从桌面或最近任务打开已选应用，无需通过 AirSwipe 再启动一次。
-
-- **看视频时**，让待机服务留在后台。进入符合条件的已选应用会开启前置相机。离开或锁屏后释放相机，解锁回到已选应用可恢复。
-- **不用时**，点停止通知或返回工具点「停止待机」。修改应用或幅度前先停止。长时间识别会增加耗电，拍照、视频通话前也建议停止。
-- **手机重启或系统清理服务后**，需要重新开启待机。工具不会自行开机启动。
-
-## 常见问题
-
-| 现象 | 先这样检查 |
-| --- | --- |
-| 已就绪，计数仍为 0 | 指尖先朝向屏幕，再明确向上或向下挥。确保没有移出画面。退远一点，换「小幅」重试 |
-| 搜不到应用 | 等桌面应用读取完，再用包名搜索。系统可能限制可见列表。默认选项也会在未安装时显示 |
-| 无障碍开关受限 | 先核对安装来源和签名，阅读 [Android 受限设置说明](https://support.google.com/android/answer/12623953?hl=zh-Hans)，确认信任后再决定是否开启 |
-| 练习正常，视频不动 | 看待机通知是否还在，确认已选中对应版本、无障碍已连接、竖屏全屏。返回工具对照「本轮识别」「系统完成滑动」「未发出」 |
-| 直播预览、广告或评论区卡住 | 先试手动滑动。抖音上滑从屏幕中部起步。工具无法判断页面内容，不会点关闭、退出直播或自动补滑，浮层也可能接收这次滑动 |
-
-「系统完成滑动」表示 Android 执行完手势，视频是否切换取决于当前页面。遇到问题可按[实测清单](docs/COMPATIBILITY.md)反馈。
-
-## 参与开发
-
-准备 JDK 21、Android SDK Platform 36、Build Tools 36.0.0，配置 `ANDROID_HOME`。首次构建需联网拉取 Gradle 和依赖。在项目根目录运行以下命令，Windows 可用 `gradlew.bat`。
+Choose **AirSwipe-0.11.apk** and its matching **.apk.sha256** file from the release attachments. The GitHub source archive is for building the app. In the download directory on macOS, run the following check.
 
 ```sh
+shasum -a 256 -c AirSwipe-0.11.apk.sha256
+```
+
+Compare the digest with the [v0.11 changelog](CHANGELOG.md) and verify the [signing certificate](docs/RELEASE.md#校验安装包) before installation. The app appears as **挥手翻页**. Updates stop standby, so enable it again after upgrading.
+
+## Practice first
+
+1. Tap **开始练习** and allow camera access. Practice counts gestures without moving the screen. Practice requires no Accessibility access.
+2. Hold your hand about 40–60 cm from the camera, fully in view and lit from the front. Bend four fingers slightly so the fingertips point **towards the screen**.
+3. Wait for **已就绪 · 整掌或手指**. Return to that same pose after each movement.
+
+| Goal | Keep the palm still | Move the whole hand |
+| --- | --- | --- |
+| Next | Lift a fingertip | Move up |
+| Previous | Curl a fingertip down | Move down |
+
+Try a single index, middle, ring or little finger. The thumb is ignored. Readiness takes at least 120 ms and three frames. After recognition, a 0.6-second cooldown helps prevent double swipes.
+
+Tap **结束练习** to finish. Start with **标准**. Try **小幅** for missed gestures or **大幅** for accidental triggers. These settings change the recognition threshold, keeping the screen swipe distance the same.
+
+## Use it in another app
+
+1. With standby stopped, tap **选择应用**, search by app name or package, select the target and tap **保存**. An empty selection prevents standby.
+2. Tap **设置无障碍服务** and review the Android permission prompt. Accessibility allows the service to inspect the active window and perform gestures. Limit your selection to the apps you need. Avoid banking, payment and messaging apps.
+3. Return to AirSwipe, tap **开启待机** and allow notifications when prompted. Open the target app normally. Try one upward gesture on a page you can swipe manually.
+4. Use the stop notification or **停止待机** when finished. Stop before making a video call, taking a photo or changing gesture settings.
+
+### When is the camera active?
+
+The foreground service releases the camera when you leave a selected app or lock the phone. It can resume in an eligible app after unlocking. After reboot or service termination you need to start standby again. The release requests no internet or microphone permission. See [privacy details in Chinese](docs/PRIVACY.md).
+
+## Diagnose a missed swipe
+
+| Observation | Next step |
+| --- | --- |
+| No count in practice | Check lighting, move the whole hand into frame and wait for the ready label before moving. |
+| Practice works, but no swipe | Check the standby notification, app selection, Accessibility service and portrait orientation. |
+| Android reports completion but the page stays put | Try a manual swipe from the same screen. An overlay, live preview or comments panel can consume the gesture. |
+| The app is missing from the picker | Wait for the list to load and search by package name. Android limits which apps are visible. |
+
+Compare **本轮识别** (recognized), **系统完成滑动** (completed by Android) and **未发出** (not dispatched). Android completion alone cannot confirm the page changed.
+
+**Device evidence:** on a Xiaomi 15 Pro, the v0.11 upgrade, launch, Accessibility connection and application picker were checked. Actual gesture accuracy, other phones, lock-screen recovery and battery use need device feedback. The [compatibility checklist](docs/COMPATIBILITY.md) lists the remaining cases.
+
+## Build from source
+
+Install JDK 21, Android SDK Platform 36 and Build Tools 36.0.0. Set `ANDROID_HOME`. The first build downloads Gradle and dependencies.
+
+```sh
+git clone https://github.com/GuLiAnYang/air-swipe.git
+cd air-swipe
 ./gradlew testReleaseUnitTest lintDebug assembleDebug
 ```
 
-调试包在 `app/build/outputs/apk/debug/app-debug.apk`。调试签名与发行签名不同。发布构建会自动检查模型、运行单元测试和 Lint，详见[发布指南](docs/RELEASE.md)。
+On Windows use `gradlew.bat`. The debug APK is at `app/build/outputs/apk/debug/app-debug.apk`. The debug and release signing keys differ.
 
-源码入口在 [local.airswipe](app/src/main/java/local/airswipe)。从 `HandTracker` 和 `Gestures` 查看手势识别，从 `CameraSession` 查看相机启停，从 `Targets`、`SwipeService` 和 `SwipePath` 查看应用范围和滑动轨迹。
+| Follow the signal | Implementation |
+| --- | --- |
+| Front camera → hand landmarks | [CameraSession](app/src/main/java/local/airswipe/CameraSession.java) · [HandTracker](app/src/main/java/local/airswipe/HandTracker.java) |
+| Stable pose → direction | [Gestures](app/src/main/java/local/airswipe/Gestures.java) · [unit tests](app/src/test/java/local/airswipe) |
+| Selected window → Android gesture | [SwipeService](app/src/main/java/local/airswipe/SwipeService.java) · [SwipePath](app/src/main/java/local/airswipe/SwipePath.java) |
 
-自有代码使用 [Apache License 2.0](LICENSE)，保留 [NOTICE](NOTICE)。依赖、工具和手部模型的来源及各自许可见[第三方说明](THIRD_PARTY.md)。
+When reporting a missed gesture, include the phone model, Android version, target app, practice count and whether a manual swipe worked. Omit private screen content.
+
+## License
+
+Original code is licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) and [third-party terms](THIRD_PARTY.md) for dependencies and the bundled model.

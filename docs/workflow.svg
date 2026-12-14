@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="960" height="260" role="img" aria-label="Up for next, reset to the neutral pose, down for previous">
+<title>Up for next, reset to the neutral pose, down for previous</title>
+<defs>
+<linearGradient id="bg" x2="1" y2="1">
+<stop stop-color="#121c37"/>
+<stop offset="1" stop-color="#15425a"/>
+</linearGradient>
+</defs>
+<rect x="0" y="0" width="960" height="260" rx="20" fill="url(#bg)"/>
+<text x="160" y="38" fill="#f8fafc" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="600">Swipe up</text>
+<text x="160" y="235" fill="#5ef2cd" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="600">Next</text>
+<rect x="117" y="55" width="86" height="151" rx="17" fill="#b9d9fa"/>
+<rect x="121" y="59" width="78" height="143" rx="14" fill="#132540"/>
+<circle cx="160" cy="68" r="3" fill="#c6d4e4"/>
+<path d="M160 163v-64m-17 17l17 -17 17 17" fill="none" stroke="#5ef2cd" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M290 130h56m-10 -10l10 10 -10 10" fill="none" stroke="#c6d4e4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="38" fill="#f8fafc" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="600">Return to centre</text>
+<text x="480" y="235" fill="#5ef2cd" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="600">Ready</text>
+<rect x="437" y="55" width="86" height="151" rx="17" fill="#b9d9fa"/>
+<rect x="441" y="59" width="78" height="143" rx="14" fill="#132540"/>
+<circle cx="480" cy="68" r="3" fill="#c6d4e4"/>
+<circle cx="480" cy="132" r="24" fill="#224b65"/>
+<circle cx="480" cy="132" r="10" fill="#5ef2cd"/>
+<path d="M610 130h56m-10 -10l10 10 -10 10" fill="none" stroke="#c6d4e4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="800" y="38" fill="#f8fafc" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="600">Swipe down</text>
+<text x="800" y="235" fill="#5ef2cd" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="600">Previous</text>
+<rect x="757" y="55" width="86" height="151" rx="17" fill="#b9d9fa"/>
+<rect x="761" y="59" width="78" height="143" rx="14" fill="#132540"/>
+<circle cx="800" cy="68" r="3" fill="#c6d4e4"/>
+<path d="M800 99v64m-17 -17l17 17 17 -17" fill="none" stroke="#5ef2cd" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
