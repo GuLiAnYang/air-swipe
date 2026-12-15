@@ -56,7 +56,7 @@ public class MotionTest {
         Motion standard = new Motion(.11f);
         for (int t=0;t<=240;t+=80) standard.sample(t,.5f,.5f,true);
         assertEquals(NONE,standard.sample(320,.5f,.445f,true));
-        assertEquals(-50,standard.progress());
+        assertEquals(-61,standard.progress());
         assertEquals(NEXT,standard.sample(400,.5f,.38f,true));
     }
     @Test public void practiceMeterOnlyCompletesOnHit() {

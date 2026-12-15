@@ -5,11 +5,11 @@
 下载同一发行版里的 APK 和对应的 `.apk.sha256`，放在同一目录。在 macOS 上使用以下命令，Linux 可将 `shasum -a 256` 换为 `sha256sum`。
 
 ```sh
-shasum -a 256 -c AirSwipe-0.11.apk.sha256
-"$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs AirSwipe-0.11.apk
+shasum -a 256 -c AirSwipe-0.13.apk.sha256
+"$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs AirSwipe-0.13.apk
 ```
 
-第一条校验文件完整性，第二条使用 Android SDK 核验签名。v0.11 发行证书的 SHA-256 指纹如下，与 0.10 相同。
+第一条校验文件完整性，第二条使用 Android SDK 核验签名。v0.13 发行证书的 SHA-256 指纹如下，与 0.11 相同。
 
 ```text
 e93d5af2b986c69c40fc492405c00f3ef34f007207084b33cdd1ebe60e1de46c
@@ -25,7 +25,7 @@ e93d5af2b986c69c40fc492405c00f3ef34f007207084b33cdd1ebe60e1de46c
 bash scripts/release.sh
 ```
 
-Gradle Wrapper 8.11.1 首次运行时下载构建工具和依赖。`assembleRelease` 自动运行模型哈希检查、`testReleaseUnitTest` 和 `lintDebug`。脚本还会检查 APK 对齐、最终权限、SDK、ABI、前摄声明、调试标志、模型、原生库和许可文件。未签名产物 `build/distributions/AirSwipe-0.11-unsigned.apk` 供检查，安装前需要签名。
+Gradle Wrapper 8.11.1 首次运行时下载构建工具和依赖。`assembleRelease` 自动运行模型哈希检查、`testReleaseUnitTest` 和 `lintDebug`。脚本还会检查 APK 对齐、最终权限、SDK、ABI、前摄声明、调试标志、模型、原生库和许可文件。未签名产物 `build/distributions/AirSwipe-0.13-unsigned.apk` 供检查，安装前需要签名。
 
 ## 维护者签名
 

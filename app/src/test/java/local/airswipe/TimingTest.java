@@ -16,9 +16,9 @@ public class TimingTest {
         assertEquals(ready,g.motion.ready());
         assertEquals(ready,g.fingers.ready());
     }
-    @Test public void stableAt120ButNot119() {
-        neutral(0); neutral(60); neutral(119); both(false);
-        neutral(120); both(true);
+    @Test public void stableAt60ButNot59() {
+        neutral(0); neutral(30); neutral(59); both(false);
+        neutral(60); both(true);
     }
     @Test public void twoFramesNeverSuffice() {
         neutral(0); neutral(160); both(false);
@@ -37,7 +37,7 @@ public class TimingTest {
             assertEquals(NONE,sample(180,finger?.5f:.43f,finger?-.8f:0));
             assertEquals(NEXT,sample(240,finger?.5f:.36f,finger?-.8f:0));
             for(int t=300;t<840;t+=60) {neutral(t); both(false);}
-            neutral(840); neutral(900); both(false);
+            neutral(840); both(true); neutral(900); both(true);
             neutral(960); both(true);
             assertEquals(NONE,sample(1020,finger?.5f:.57f,finger?.8f:0));
             assertEquals(PREVIOUS,sample(1080,finger?.5f:.64f,finger?.8f:0));

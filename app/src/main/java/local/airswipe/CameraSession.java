@@ -172,7 +172,7 @@ public final class CameraSession extends LifecycleService {
             long now = SystemClock.elapsedRealtime();
             frameAt = now;
             Gestures g = tracker.gestures;
-            if (closed || !enabled || now - lastFrame < (g.motion.ready() || g.fingers.ready() ? 38 : 65)) return;
+            if (closed || !enabled || now - lastFrame < g.frameIntervalMs()) return;
             lastFrame = now;
             int epoch = generation;
             if (workerGeneration != epoch) {
@@ -193,9 +193,9 @@ public final class CameraSession extends LifecycleService {
                     if (result != Motion.Result.NONE) {
                         feedback.accept(result, fingerHit);
                         lastHit = now;
-                        status = "识别成功，请回到起始中位";
+                        status = "识别成功，轻轻回收，指尖朝向屏幕";
                     } else if (lastHit == 0 || now - lastHit >= Gestures.COOLDOWN_MS) {
-                        status = held && seen ? "回到起始位置，指尖朝向屏幕"
+                        status = held && seen ? "轻轻回收，指尖朝向屏幕，停稳即可"
                                 : PracticeFeedback.hint(seen,palm,ready,centered);
                     }
                 } else if (result != Motion.Result.NONE) {

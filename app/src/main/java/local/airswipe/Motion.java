@@ -4,10 +4,11 @@ package local.airswipe;
 final class Motion {
     enum Result { NONE, NEXT, PREVIOUS }
     private final float threshold;
-    private float x0, y0, lastY;
+    private float x0, y0, lastY, departureY, jumpY;
     private long start = -1, last = -1, cooldown;
     private boolean ready;
     private int steps, stableFrames;
+    private int direction;
     private int progress;
     int progress() { return progress; }
     // A missing detection cannot count as motion. Keep a recently armed trajectory only.
@@ -18,8 +19,14 @@ final class Motion {
     }
 
     Motion(float threshold) { this.threshold = threshold; }
-    boolean nearOrigin(float x, float y) {
-        return Math.abs(y-y0) <= threshold*.6f && Math.abs(x-x0) <= .14f;
+    private float peakTravel;
+    // Track overshoot after acceptance. Horizontal repositioning is harmless:
+    // the next stable neutral supplies both coordinates for the new origin.
+    boolean returned(float y) {
+        if (!Float.isFinite(y)) return false;
+        float travel = (y-y0)*direction;
+        peakTravel = Math.max(peakTravel, travel);
+        return peakTravel-travel >= Math.max(.035f, peakTravel*.38f);
     }
     boolean ready() { return ready; }
     void accepted(long now) {
@@ -32,13 +39,13 @@ final class Motion {
         start = t;
         stableFrames = 0;
         x0 = x;
-        y0 = lastY = y;
+        y0 = lastY = departureY = y;
         ready = false;
         steps = 0;
     }
     Result sample(long t, float x, float y, boolean track) {
         progress = 0;
-        if (!track || !Float.isFinite(x) || !Float.isFinite(y) || t < cooldown) {
+        if (!track || !Float.isFinite(x) || !Float.isFinite(y)) {
             reset();
             return Result.NONE;
         }
@@ -47,20 +54,46 @@ final class Motion {
         float dx = Math.abs(x - x0), dy = y - y0;
         if (!ready) {
             if (dx > .055f || Math.abs(dy) > .04f) anchor(t, x, y);
-            if (Gestures.stable(t - start, ++stableFrames)) { ready = true; start = t; }
+            // Collect stable frames during cooldown, never emit or arm early.
+            if (Gestures.stable(t - start, ++stableFrames) && t >= cooldown) {
+                ready = true;
+                start = t;
+                x0 = x;
+                y0 = lastY = departureY = y;
+            }
             return Result.NONE;
         }
         if (dx > .18f || Math.abs(y - lastY) > .32f) {
             anchor(t, x, y);
             return Result.NONE;
         }
+        float step = y - lastY;
         lastY = y;
-        progress = Math.round(100 * dy / threshold);
-        if (Math.abs(dy) < .035f) { start = t; steps = 0; }
-        else steps++;
-        if (t - start > 720) {
+        float limit = dy < 0 ? threshold * .82f : threshold + .02f;
+        progress = Math.round(100 * dy / limit);
+        int sign = dy < 0 ? -1 : 1;
+        // Only real travel counts. A jump followed by a stationary frame is not a stroke.
+        if (Math.abs(dy) < .025f) {
+            start = t;
+            departureY = y;
+            steps = 0;
+            return Result.NONE;
+        }
+        if (t - start > 330 || (steps > 0 && sign != direction) || step * sign < -.022f) {
             anchor(t, x, y);
-        } else if (steps >= 2 && Math.abs(dy) >= threshold && Math.abs(dy) > dx * 1.12f) {
+            return Result.NONE;
+        }
+        if (step * sign < .009f) return Result.NONE;
+        // A fast first step may already cross the limit. Require follow-through,
+        // so a tracking jump with a little jitter cannot confirm itself.
+        if (steps == 0) jumpY = Math.abs(dy) >= limit ? y : Float.NaN;
+        else if (Float.isFinite(jumpY) && (y-jumpY)*sign < .025f) return Result.NONE;
+        direction = sign;
+        steps++;
+        // Require 20% of the image height per second, measured outside the dead zone.
+        if (steps >= 2 && Math.abs(dy) >= limit && Math.abs(dy) > dx * 1.12f
+                && (y - departureY) * sign >= .00020f * (t - start)) {
+            peakTravel = Math.abs(dy);
             accepted(t);
             return dy < 0 ? Result.NEXT : Result.PREVIOUS;
         }

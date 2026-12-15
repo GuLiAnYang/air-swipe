@@ -87,7 +87,7 @@ public final class MainActivity extends Activity {
         distance = label(card,"",16,WHITE,false,4);
         counts = label(card,"",16,WHITE,true,4);
         result.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        label(card,"四指半弯，指尖垂直朝向屏幕。就绪后整掌上下移动，或保持掌心不动只挥手指。每次回到起始中位。拇指不参与。",14,0xffe4f3ed,false,8);
+        label(card,"四指半弯，指尖垂直朝向屏幕。就绪后整掌上下移动，或保持掌心不动只挥手指。挥完轻轻回收，指尖朝向屏幕，停稳即可。拇指不参与。",14,0xffe4f3ed,false,8);
         practice = button(card,"开始练习",0xffd1fcad,INK,() -> {
             if (CameraSession.current != null) CameraSession.current.finishSession("已停止");
             else requestStart(Targets.PRACTICE);
